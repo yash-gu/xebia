@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Based Resume Analyzer & ATS Optimizer</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Gradient Glowing Orbs -->
+    <div class="bg-glow-orb orb-1" id="orb-1"></div>
+    <div class="bg-glow-orb orb-2" id="orb-2"></div>
+    <div class="bg-glow-orb orb-3" id="orb-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">ResumeAI</span>
+            </div>
+
+            <nav class="nav-links">
+                <li class="nav-item active" data-tab="dashboard">
+                    <a href="#dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9"></rect>
+                            <rect x="14" y="3" width="7" height="5"></rect>
+                            <rect x="14" y="12" width="7" height="9"></rect>
+                            <rect x="3" y="16" width="7" height="5"></rect>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-tab="analyzer">
+                    <a href="#analyzer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span>ATS Analyzer</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-tab="skills">
+                    <a href="#skills">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                        <span>Skills Matrix</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-tab="improvements">
+                    <a href="#improvements">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <span>Optimizer</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-tab="mock">
+                    <a href="#mock">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Interview Prep</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-tab="academic">
+                    <a href="#academic">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                        </svg>
+                        <span>Academic Portal</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Theme</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation / User Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="tabTitle">Overview Dashboard</h1>
+                    <p id="tabSubtitle">Real-time summaries of your analyzed profile</p>
+                </div>
+
+                <div class="user-badge">
+                    <div class="user-avatar">YG</div>
+                    <div class="user-info">
+                        <strong>Yash Gupta</strong>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Academic Submitter</p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== TAB 1: DASHBOARD ==================== -->
+            <section id="dashboard-tab" class="tab-panel active">
+                <!-- Metrics Bar -->
+                <div class="grid-cols-4">
+                    <div class="card">
+                        <div class="card-header-accent"></div>
+                        <div class="metric-card">
+                            <div class="metric-icon">📑</div>
+                            <div class="metric-details">
+                                <span class="metric-value" id="statScanned">0</span>
+                                <span class="metric-label">Resumes Analyzed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header-accent"></div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: var(--accent-purple);">🎯</div>
+                            <div class="metric-details">
+                                <span class="metric-value" id="statAvgScore">0%</span>
+                                <span class="metric-label">Average ATS Score</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header-accent"></div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: var(--success);">🏆</div>
+                            <div class="metric-details">
+                                <span class="metric-value" id="statHighMatch">0</span>
+                                <span class="metric-label">Ready Profiles (&gt;80)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header-accent"></div>
+                        <div class="metric-card">
+                            <div class="metric-icon" style="color: var(--warning);">⚡</div>
+                            <div class="metric-details">
+                                <span class="metric-value" id="statPendingAction">0</span>
+                                <span class="metric-label">Suggested Fixes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart & Checklist -->
+                <div class="grid-cols-2">
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                            Score Breakdown
+                        </h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Weightage comparison across fundamental ATS evaluation metrics.
+                        </p>
+                        <div class="svg-chart-container" id="scoreChartContainer">
+                            <!-- SVG Chart injected dynamically by script.js -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Key Optimization Tracker
+                        </h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                            Critical checkpoints to pass automatic screening algorithms.
+                        </p>
+                        <ul class="checklist" id="dashboardChecklist">
+                            <!-- Injected dynamically by script.js -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Scans History Table -->
+                <div class="card" style="margin-top: 2rem;">
+                    <h2 class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Scan History & Records
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Review history of simulated parser files and dynamic modifications.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="scans-table">
+                            <thead>
+                                <tr>
+                                    <th>File Name</th>
+                                    <th>Target Role</th>
+                                    <th>ATS Score</th>
+                                    <th>Skills Extracted</th>
+                                    <th>Scan Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scanHistoryBody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: RESUME ANALYZER ==================== -->
+            <section id="analyzer-tab" class="tab-panel">
+                <div class="grid-cols-2">
+                    <!-- Left: Upload & Config -->
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            Upload Resume File
+                        </h2>
+                        
+                        <div class="upload-zone" id="dropZone">
+                            <input type="file" id="fileInput" accept=".pdf,.docx,.txt" style="display: none;">
+                            <span class="upload-icon">📄</span>
+                            <div class="upload-text">
+                                <h3>Drag & drop your resume here</h3>
+                                <p>Supports <strong class="highlight">PDF, DOCX, TXT</strong> (Max 5MB)</p>
+                                <p style="margin-top: 0.5rem; font-size: 0.75rem;">Or click to browse files locally</p>
+                            </div>
+                        </div>
+
+                        <!-- Sample Resumes Trigger -->
+                        <div style="margin-top: 1.5rem;">
+                            <label class="form-label">Or test immediately with a sample candidate profile:</label>
+                            <div class="samples-grid">
+                                <button class="sample-btn" data-sample="swe">
+                                    <span class="icon">💻</span>
+                                    <span class="label">Software Dev</span>
+                                </button>
+                                <button class="sample-btn" data-sample="ds">
+                                    <span class="icon">📈</span>
+                                    <span class="label">Data Analyst</span>
+                                </button>
+                                <button class="sample-btn" data-sample="pm">
+                                    <span class="icon">🎨</span>
+                                    <span class="label">UI/UX Design</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Target Job Description -->
+                        <div style="margin-top: 2rem;">
+                            <label class="form-label" for="jobDescription">Target Job Role / Description Keywords:</label>
+                            <textarea id="jobDescription" class="input-field" placeholder="Paste the target job description here to run real-time semantic keyword matching..."></textarea>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem; justify-content: flex-end;">
+                                <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="loadJobSampleSwe">Load Dev Job</button>
+                                <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="loadJobSampleDs">Load Data Job</button>
+                                <button class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="loadJobSamplePm">Load UI/UX Job</button>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+                            <button class="btn-primary" id="analyzeBtn">
+                                <span>⚡</span> Run Full ATS Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Analysis Screen -->
+                    <div class="card" id="resultsCard" style="opacity: 0.5; pointer-events: none; transition: opacity var(--transition-smooth);">
+                        <div class="card-header-accent"></div>
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            Parser Output & Evaluation
+                        </h2>
+
+                        <!-- Radial Score Gauge -->
+                        <div class="gauge-container">
+                            <div class="gauge">
+                                <svg viewBox="0 0 160 160">
+                                    <defs>
+                                        <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="var(--accent-indigo)" />
+                                            <stop offset="100%" stop-color="var(--accent-pink)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                                    <circle class="gauge-fill" id="gaugeCircle" cx="80" cy="80" r="70" />
+                                </svg>
+                                <div class="gauge-percentage">
+                                    <span class="gauge-number" id="gaugeScore">0</span>
+                                    <div class="gauge-label">ATS Score</div>
+                                </div>
+                            </div>
+                            <h3 class="gauge-subtitle" id="gaugeFeedback">Upload a resume to begin</h3>
+                        </div>
+
+                        <!-- Core Diagnostics Checklist -->
+                        <div style="margin-top: 1.5rem;">
+                            <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">ATS Format Diagnostics</h3>
+                            <ul class="checklist" id="analyzerChecklist">
+                                <!-- Injected dynamically by script.js -->
+                            </ul>
+                        </div>
+
+                        <!-- Keyword Match Density -->
+                        <div style="margin-top: 2rem;" class="keywords-container">
+                            <h3 style="font-size: 0.95rem; font-weight: 700;">ATS Keyword Breakdown</h3>
+                            
+                            <div>
+                                <h4 class="keywords-group-title" style="color: var(--success);">
+                                    <span>✔</span> Matching Target Keywords
+                                </h4>
+                                <div class="keywords-badge-container" id="matchedKeywordsDeck" style="margin-top: 0.5rem;">
+                                    <!-- Injected -->
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="keywords-group-title" style="color: var(--danger);">
+                                    <span>✖</span> Missing Target Keywords
+                                </h4>
+                                <div class="keywords-badge-container" id="missingKeywordsDeck" style="margin-top: 0.5rem;">
+                                    <!-- Injected -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: SKILLS MATRIX ==================== -->
+            <section id="skills-tab" class="tab-panel">
+                <div class="grid-cols-2">
+                    <!-- Left Column: Visualizer Chart -->
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                            Job-Role Alignment Gaps
+                        </h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            Visual gap analysis comparing parsed resume technical competencies against targeted vacancy demand.
+                        </p>
+                        
+                        <div id="skillsChartContainer" class="svg-chart-container">
+                            <!-- SVG comparison chart injected dynamically by script.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Console modifier -->
+                    <div class="card">
+                        <h2 class="card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                            Dynamic Skill Optimizations
+                        </h2>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                            Click the missing cards (<span style="color:var(--danger)">■</span>) to simulate adding them to your resume. Watch your score increase instantly on the gauge.
+                        </p>
+
+                        <div class="skills-add-panel">
+                            <input type="text" id="customSkillInput" class="input-field" placeholder="Add custom skill (e.g. AWS, Docker)...">
+                            <button class="btn-primary" id="addCustomSkillBtn">Add</button>
+                        </div>
+
+                        <div>
+                            <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Skills Deck</h3>
+                            <div class="skills-deck" id="skillsMatrixDeck">
+                                <!-- Chips dynamically loaded -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: OPTIMIZER ==================== -->
+            <section id="improvements-tab" class="tab-panel">
+                <div class="card">
+                    <h2 class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Resume Improvement & AI Recommendations
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;">
+                        Step-by-step guidance powered by LLM heuristics to optimize layout, descriptors, and wording.
+                    </p>
+
+                    <!-- Core Action Items Checklist -->
+                    <div style="margin-bottom: 2.5rem;">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent-indigo);">Recommended Refinements</h3>
+                        <ul class="checklist" id="optimizerChecklist">
+                            <!-- Injected dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Phrase Optimizer Before/After -->
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent-indigo);">
+                            AI Bullet Point Rewriter (Action-Oriented Phrasing)
+                        </h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                            Change passive task descriptions into high-impact, quantified achievement bullet points.
+                        </p>
+
+                        <div class="phrasing-comparison" id="phrasingDeck">
+                            <!-- Injected dynamically by script.js based on role -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: INTERVIEW PREP ==================== -->
+            <section id="mock-tab" class="tab-panel">
+                <div class="card">
+                    <h2 class="card-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        Simulated AI Interview Preparer
+                    </h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;">
+                        Dynamic interview questions and suggested answers generated based on the competencies extracted from your uploaded resume.
+                    </p>
+
+                    <div class="interview-deck" id="interviewQuestionsDeck">
+                        <!-- Accordion Injected -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 6: ACADEMIC PORTAL ==================== -->
+            <section id="academic-tab" class="tab-panel">
+                <!-- Academic Meta Info -->
+                <div class="academic-meta">
+                    <div class="meta-field">
+                        <label>Project Title</label>
+                        <span>AI-Based Resume Analyzer & ATS Optimizer</span>
+                    </div>
+                    <div class="meta-field">
+                        <label>Submitting Institution</label>
+                        <span>Academic Mini-Project Submission</span>
+                    </div>
+                    <div class="meta-field">
+                        <label>Architecture</label>
+                        <span>Client-Side Single-Page App (HTML5/CSS3/ES6+)</span>
+                    </div>
+                    <div class="meta-field">
+                        <label>Academic Grading</label>
+                        <span>Mini-Project Submission (Final Year Elective)</span>
+                    </div>
+                </div>
+
+                <!-- System Architecture -->
+                <div class="grid-cols-2">
+                    <div class="card">
+                        <h2 class="card-title">System Architecture</h2>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7;">
+                            This mini-project demonstrates high-performance software principles by utilizing an entirely client-side execution model. This model optimizes responsiveness, ensures user privacy, and allows for zero-cost deployment.
+                        </p>
+                        <ul style="padding-left: 1.25rem; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem;">
+                            <li><strong>UI Shell Layer:</strong> Structured index.html using Semantic HTML5 and styled with a modular HSL glassmorphic design token system in styles.css.</li>
+                            <li><strong>Local Parsing Engine:</strong> Implements JavaScript <code>FileReader</code> API to parse raw text and perform pattern checks (Regex for emails, standard headings array scan).</li>
+                            <li><strong>ATS Match Algorithms:</strong> Executes comparison filters using job description text keywords and structured thesaurus mappings to score and segment data.</li>
+                            <li><strong>State Management:</strong> Maintains local state arrays representing scan histories, missing skill chips, and active metrics.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">AI Tool Integrations</h2>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7;">
+                            We fully documented the software lifecycle by integrating AI assistance at each step. Here is a mapping of tools used during planning, coding, and reports:
+                        </p>
+                        <table class="scans-table" style="font-size: 0.8rem;">
+                            <thead>
+                                <tr>
+                                    <th>Development Phase</th>
+                                    <th>AI Tool Used</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Phase 1: Architecture</strong></td>
+                                    <td>Gemini & ChatGPT</td>
+                                    <td>System design mapping, file schema layout design, core feature brainstorming.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phase 2: Coding & CSS</strong></td>
+                                    <td>Antigravity Agent</td>
+                                    <td>Writing fluid HSL colors, responsive CSS grids, radial gauges, SVGs, and modular scripts.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phase 3: Data Seeding</strong></td>
+                                    <td>Gemini Engine</td>
+                                    <td>Synthesizing realistic resumes (SWE, Data Analyst, UI/UX) and custom mock answers.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phase 4: Docs & QA</strong></td>
+                                    <td>Claude / Antigravity</td>
+                                    <td>Drafting the README report and compiling typical academic examiner viva responses.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Viva Prep Questions -->
+                <div class="card" style="margin-top: 2rem;">
+                    <h2 class="card-title">Examiner Viva Prep Questions</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Below is a list of curated questions and comprehensive answers frequently asked by academic evaluators during project defense.
+                    </p>
+
+                    <div class="viva-list">
+                        <div class="viva-card">
+                            <div class="viva-q">Q1: What is an ATS, and why is resume optimization necessary?</div>
+                            <div class="viva-a">An Applicant Tracking System (ATS) is an enterprise software solution used by organizations to automatically screen, catalog, and rank resumes based on keyword matching, formatting, and structural checks. Up to 70% of applications are parsed out by computers before human review; hence, an optimization tool is necessary to format content, identify missing keywords, and ensure parser-compatibility.</div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">Q2: Why did you choose a client-side Single-Page Application (SPA) architecture rather than a traditional backend server structure?</div>
+                            <div class="viva-a">This architecture offers significant advantages for academic demonstrations: (1) <strong>Zero Deployment Friction:</strong> It runs natively in any standard browser and can be instantly hosted via static hosts like GitHub Pages or Netlify. (2) <strong>Optimal Privacy:</strong> Resumes contain highly sensitive personal identifier data. Running parsing and scoring client-side ensures that no user files or personal metrics are ever transmitted to an external server. (3) <strong>Performance:</strong> Micro-interactions (like adding missing skill chips) trigger instant calculations without round-trip HTTP latency.</div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">Q3: How does the local parsing and scoring algorithm operate?</div>
+                            <div class="viva-a">The system uses three primary modules: (1) <code>FileReader</code> scans raw file contents. (2) Custom Regex matches details like email formatting, phone numbers, links, and measures length parameters. (3) A word-density comparison vector compiles parsed words, filters noise, and compares extracted technical terms against the target job description or specialized thesaurus. The final ATS score is computed as a weighted average: 40% Keyword match density, 30% Skill list match, 20% Format metrics, and 10% Contact parameters.</div>
+                        </div>
+
+                        <div class="viva-card">
+                            <div class="viva-q">Q4: If you were to expand this into a production-grade commercial application, what would be the next steps?</div>
+                            <div class="viva-a">To move to a commercial scale, I would: (1) Integrate a cloud-based OCR engine (such as AWS Textract or Tesseract) for robust image/scan parsing. (2) Add a Node.js Express backend API to store history logs in a PostgreSQL database. (3) Link a real LLM API (like Gemini API or OpenAI) to dynamically generate custom interview questions and phrasing rewrites on the fly, instead of relying on deterministic rulesets. (4) Implement secure authentication via OAuth.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification Injected Here -->
+    <div class="toast" id="toastBox">
+        <span class="toast-icon" id="toastIcon">🚀</span>
+        <span id="toastMsg">Welcome! Upload a resume or select a sample profile to begin.</span>
+    </div>
+
+    <!-- Modular Script Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
